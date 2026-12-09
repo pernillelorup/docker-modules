@@ -11,23 +11,30 @@
 | Modul | Emne | Status |
 |---|---|---|
 | 0 | Docker-basics | Opgave A–D færdig og reviewet. Tegning lavet (`docs/diagrams/00-basics.excalidraw`, PNG-eksport mangler). Quiz bestået (4/4). Cheatsheet skrevet. **Færdig** (PNG-eksport af tegningen mangler) |
-| 1 | Monorepo med yarn workspaces | I gang: indledende spørgsmål besvaret, opgave givet |
-| 2 | Next.js i Docker | - |
+| 1 | Repo-struktur uden workspaces | **Færdig.** Quiz bestået (4/4), cheatsheet skrevet. Mangler: rettelser fra review, engines-beslutning, PNG-eksport og commit |
+| 2 | Next.js i Docker (build context `clients/website`) | - |
 | 3 | Compose-struktur | - |
-| 4 | Hono REST API | - |
+| 4 | Hono REST API (lokale zod-schemas) | - |
 | 5 | Traefik | - |
 | 6 | Postgres | - |
 | 7 | GitHub Action release | - |
 | 8 | Seeding | - |
 | 9 | Tests i release-action | - |
 | 10 | Drizzle-overvejelse | - |
-| 11 | yarn → pnpm | - |
+| 11 | Migrering til pnpm-monorepo (workspaces, `packages/`, delte schemas, RPC) | - |
 | 12 | SPA-client (`clients/app`) | - |
 | 13 | Delt Tailwind-package | - |
 
 ## Beslutninger
-- Cheatsheet: Claude skriver og vedligeholder `docs/cheatsheet.md`, ikke teamet. Det afviger fra CLAUDE.md, og teamet har bedt om at få CLAUDE.md rettet (2026-12-09).
+- **Planændring 2026-12-09 (CLAUDE.md opdateret):** Ingen yarn workspaces. Hver service har sin egen `package.json` og `yarn.lock`, og der er ingen `packages/` før modul 11, hvor der skiftes til et pnpm-monorepo. Den første opgave i modul 1 (med workspaces) er droppet. Snakken om workspaces, symlinks og hvad Docker skal have med (rodens `package.json`, `yarn.lock`, `packages/`) genbruges i modul 11.
+- Cheatsheet: Claude skriver og vedligeholder `docs/cheatsheet.md`. CLAUDE.md punkt 9 er rettet tilsvarende.
 - Tegninger: Claude laver `.excalidraw`-filen, og teamet åbner den i deres Excalidraw-plugin og eksporterer en PNG med "Embed scene" til `docs/diagrams/`. JetBrains-pluginnet kan ikke åbne filerne, så teamet bruger excalidraw.com (Cmd+O) i browseren indtil videre.
+
+- Modul 1: Teamet bad Claude skrive port-opsætningen for api'et ("skriv det for os"). `PORT` fra env med standardværdien 3001, `.env` + `.env.example`, og `tsx watch --env-file-if-exists=.env`. Princip: samme image i alle miljøer, og konfigurationen kommer udefra. Gentag i modul 3 (`environment:` i Compose) og modul 6 (secrets).
+
+- Modul 1 review: To uafhængige projekter med hver sin `yarn.lock` og ingen filer i roden. `engines: 22.x` i begge. `.env*`-fejlen i website rettet, `pnpm-workspace.yaml` slettet, `.idea` fjernet fra git. Rettelser: `@types/node` matcher ikke Node 22 (api ^26, website ^20), `dist/` mangler i api's `.gitignore`, `packageManager` og `private` mangler i api. Ikke committet endnu.
+
+- Modul 1 quiz: (1) build context = hele repoet: rigtigt (api, `.env`). (2) `EADDRINUSE`: rigtigt. (3) Containere har egne porte: rigtigt, og port mapping er introduceret. (4) Fast version eller interval: valgte den præcise version og ændrede `engines` til `22.23.4` med det samme. Advaret om, at yarn 1 afviser `install` ved mismatch. Anbefaling: interval i `engines`, præcis version i `FROM`. Teamet skal beslutte.
 
 ## Emner vi har haft svært ved (gentages i senere moduler)
 - **Volumes og mount-sti (modul 0):** Forvekslede `--name` (containernavn) med at tilslutte et volume, og forstod ikke `<volume>:<sti-i-container>`. Forklaret med en USB-nøgle-analogi. Svarede bagefter rigtigt på, at filer uden for mount-stien forsvinder. Gentag i modul 2 (bind mounts) og modul 6 (Postgres-volume).

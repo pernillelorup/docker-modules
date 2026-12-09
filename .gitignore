@@ -1,0 +1,8 @@
+# Gælder hele repoet. Projekt-specifikke ting (node_modules, .next, .env)
+# står i clients/website/.gitignore og services/api/.gitignore.
+
+# macOS
+.DS_Store
+
+# JetBrains IDE
+.idea/
